@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="EcoHO Stay — a three-phase path from skill exchange to co-living to long-term partnership.">
+<title>EcoHO Stay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Karla:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#F2EEE4;
+    --paper-2:#E8E2D4;
+    --soil:#2E2A22;
+    --soil-2:#4A4437;
+    --clay:#C0603A;
+    --clay-soft:#D98A63;
+    --moss:#55684A;
+    --stone:#8E8878;
+    --rule:rgba(46,42,34,.14);
+    --ground:var(--paper);
+    --ink:var(--soil);
+    --ink-2:var(--soil-2);
+    --muted:var(--stone);
+    --accent:var(--clay);
+    --surface:#EAE4D6;
+    --display:"Fraunces",ui-serif,Georgia,"Times New Roman",serif;
+    --body:"Karla",ui-sans-serif,system-ui,"Helvetica Neue",Arial,sans-serif;
+    --maxw:1120px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#211E18;
+      --ink:#EDE7DA;
+      --ink-2:#CFC7B6;
+      --muted:#9A9384;
+      --accent:#DE8455;
+      --surface:#2A261E;
+      --rule:rgba(237,231,218,.16);
+      --paper-2:#2A261E;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#211E18;
+    --ink:#EDE7DA;
+    --ink-2:#CFC7B6;
+    --muted:#9A9384;
+    --accent:#DE8455;
+    --surface:#2A261E;
+    --rule:rgba(237,231,218,.16);
+    --paper-2:#2A261E;
+  }
+
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.65;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:24px}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--ground) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .head-in{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding-block:15px;
+  }
+  .mark{
+    display:inline-flex;align-items:baseline;gap:.44em;
+    font-family:var(--display);font-size:20px;letter-spacing:-.015em;
+    text-decoration:none;color:var(--ink);
+  }
+  .mark .leaf{
+    width:15px;height:15px;flex:none;align-self:center;color:var(--moss);
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mark .leaf{color:#8CA579}}
+  :root[data-theme="dark"] .mark .leaf{color:#8CA579}
+  .mark b{font-weight:600}
+  .mark i{font-style:normal;font-weight:300}
+
+  .btn{
+    display:inline-block;font-family:var(--body);font-weight:500;
+    font-size:14.5px;letter-spacing:.01em;
+    padding:10px 20px;border-radius:999px;
+    background:var(--accent);color:#FFF6EF;text-decoration:none;
+    border:1px solid transparent;
+    transition:transform .18s ease, background .18s ease;
+  }
+  .btn:hover{background:#A9502E;transform:translateY(-1px)}
+  :root[data-theme="dark"] .btn:hover{background:#EE9A6D}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:hover{background:#EE9A6D}}
+  .btn-lg{font-size:17px;padding:15px 34px}
+  .btn-ghost{
+    background:transparent;color:var(--ink);border-color:var(--rule);
+  }
+  .btn-ghost:hover{background:var(--surface);transform:none}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  /* ---------- hero ---------- */
+  .hero{padding-block:clamp(52px,8vw,92px) clamp(30px,4vw,44px)}
+  .eyebrow{
+    font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:26px;
+  }
+  .eyebrow::after{content:"";height:1px;flex:1;max-width:120px;background:var(--rule)}
+  .hero h1{
+    font-size:clamp(40px,7.4vw,78px);
+    line-height:1.03;
+    letter-spacing:-.025em;
+    max-width:14ch;
+  }
+  .hero h1 em{
+    font-style:italic;font-weight:300;color:var(--accent);
+  }
+  .hero p.lede{
+    margin:26px 0 0;max-width:52ch;font-size:clamp(17px,1.6vw,19.5px);
+    color:var(--ink-2);line-height:1.62;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;align-items:center}
+  .hero-note{font-size:13.5px;color:var(--muted);margin-top:22px}
+
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:end}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:36px;align-items:start}}
+
+  .facts{
+    display:flex;flex-direction:column;gap:0;
+    border-top:1px solid var(--rule);
+  }
+  .fact{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    padding-block:13px;border-bottom:1px solid var(--rule);
+  }
+  .fact dt{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:0}
+  .fact dd{margin:0;font-family:var(--display);font-size:19px;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+
+  /* ---------- journey ---------- */
+  .journey{padding-block:clamp(30px,4vw,48px) clamp(40px,6vw,70px)}
+  .sec-head{max-width:46ch;margin-bottom:clamp(36px,5vw,58px)}
+  .sec-head h2{font-size:clamp(29px,4.2vw,44px);line-height:1.1;letter-spacing:-.02em}
+  .sec-head p{color:var(--ink-2);margin:14px 0 0;max-width:44ch}
+
+  .rail{position:relative;display:flex;flex-direction:column;gap:clamp(36px,5.5vw,64px)}
+  .rail-line{
+    position:absolute;left:26px;top:52px;width:26px;
+    height:calc(100% - 130px);
+    pointer-events:none;overflow:visible;
+  }
+  .rail-line path{
+    fill:none;stroke:var(--moss);stroke-linecap:round;opacity:.55;
+  }
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rail-line path{stroke:#7E9669;opacity:.6}}
+  :root[data-theme="dark"] .rail-line path{stroke:#7E9669;opacity:.6}
+
+  .phase{
+    position:relative;
+    display:grid;grid-template-columns:64px 1fr;
+    gap:clamp(18px,3vw,34px);
+    align-items:start;
+  }
+  .phase-body{max-width:56ch}
+  .phase:nth-child(3) .phase-body{margin-left:clamp(0px,7vw,90px)}
+  .phase:nth-child(4) .phase-body{margin-left:clamp(0px,14vw,180px)}
+
+  .node{
+    position:relative;z-index:2;
+    width:52px;height:52px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--ground);
+    border:1px solid var(--rule);
+    font-family:var(--display);font-size:17px;color:var(--ink-2);
+    font-variant-numeric:tabular-nums;
+  }
+  .phase:nth-child(3) .node{border-color:color-mix(in srgb,var(--moss) 55%,transparent)}
+  .phase:nth-child(4) .node{
+    background:var(--accent);border-color:var(--accent);color:#FFF6EF;
+  }
+
+  .phase-label{
+    font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);
+    display:block;margin-bottom:8px;
+  }
+  .phase h3{font-size:clamp(23px,3vw,31px);line-height:1.16;letter-spacing:-.015em}
+  .phase p{margin:12px 0 0;color:var(--ink-2);line-height:1.66}
+  .phase-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+  .phase-tags li{
+    font-size:12.5px;letter-spacing:.02em;color:var(--muted);
+    border:1px solid var(--rule);border-radius:999px;padding:4px 12px;
+  }
+
+  @media (max-width:620px){
+    .phase{grid-template-columns:44px 1fr;gap:16px}
+    .node{width:42px;height:42px;font-size:15px}
+    .rail-line{left:21px;width:20px}
+    .phase:nth-child(3) .phase-body,
+    .phase:nth-child(4) .phase-body{margin-left:0}
+  }
+
+  /* ---------- cta ---------- */
+  .cta{padding-block:clamp(48px,7vw,88px)}
+  .cta-in{
+    background:var(--surface);
+    border:1px solid var(--rule);
+    border-radius:4px 4px 40px 4px;
+    padding:clamp(32px,5.5vw,64px);
+    display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;
+  }
+  .cta h2{font-size:clamp(26px,3.8vw,40px);line-height:1.12;letter-spacing:-.02em;max-width:18ch}
+  .cta p{margin:14px 0 0;color:var(--ink-2);max-width:44ch}
+  @media (max-width:760px){.cta-in{grid-template-columns:1fr;gap:26px}}
+
+  /* ---------- footer ---------- */
+  .site-foot{border-top:1px solid var(--rule);padding-block:26px;margin-top:8px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;
+    font-size:13.5px;color:var(--muted)}
+  .foot-in a{text-decoration:none}
+  .foot-in a:hover{color:var(--accent)}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="mark" href="#top">
+      <svg class="leaf" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M14 2C7 2 2 5 2 10c0 1.6.6 3 1.6 4 .3-3 1.8-5.6 4.6-7.6C6.4 8.2 5.1 10.6 4.7 14 10.8 14.6 14 10.6 14 2Z" fill="currentColor"/>
+      </svg>
+      <span><b>EcoHO</b> <i>Stay</i></span>
+    </a>
+    <a class="btn" href="https://ecostay.host/#contact">Join Our Community</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Introducing our new platform</p>
+        <h1>Live lightly. Work together. <em>Stay rooted.</em></h1>
+        <p class="lede">
+          EcoHO Stay connects people who want to trade skills, share a table, and build
+          something that lasts — a three-phase path from your first exchange to a
+          long-term stake in the land you help tend.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-lg" href="https://ecostay.host/#contact">Join Our Community</a>
+          <a class="btn btn-lg btn-ghost" href="#how-it-works">See how it works</a>
+        </div>
+        <p class="hero-note">Open to hosts and guests. Three phases, at your own pace.</p>
+      </div>
+
+      <dl class="facts">
+        <div class="fact"><dt>The path</dt><dd>3 phases</dd></div>
+        <div class="fact"><dt>Exchange</dt><dd>Skills, not rent</dd></div>
+        <div class="fact"><dt>At the table</dt><dd>Organic &amp; shared</dd></div>
+        <div class="fact"><dt>Commitment</dt><dd>Yours to set</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="journey" id="how-it-works">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>How it works</h2>
+        <p>Each phase asks a little more and gives a little more back. Most people begin at
+           the first and stay as long as it serves them.</p>
+      </div>
+
+      <div class="rail">
+        <svg class="rail-line" viewBox="0 0 26 900" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M13 0 C 6 150, 20 260, 13 400 C 6 540, 20 660, 13 900" stroke-width="1.5" stroke-dasharray="3 7"/>
+          <path d="M13 400 C 6 540, 20 660, 13 900" stroke-width="2.5"/>
+        </svg>
+
+        <article class="phase">
+          <div class="node">01</div>
+          <div class="phase-body">
+            <span class="phase-label">Phase 1</span>
+            <h3>Work &amp; Exchange</h3>
+            <p>Join our community to work, learn, and exchange valuable skills with
+               like-minded individuals.</p>
+            <ul class="phase-tags">
+              <li>Skill swaps</li><li>Hands-on learning</li><li>No fixed term</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="phase">
+          <div class="node">02</div>
+          <div class="phase-body">
+            <span class="phase-label">Phase 2</span>
+            <h3>Co-Living</h3>
+            <p>Experience true co-living. Connect deeply with the environment and share
+               healthy, organic meals together.</p>
+            <ul class="phase-tags">
+              <li>Shared kitchen</li><li>Organic produce</li><li>Seasonal rhythm</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="phase">
+          <div class="node">03</div>
+          <div class="phase-body">
+            <span class="phase-label">Phase 3</span>
+            <h3>Long-Term Partner</h3>
+            <p>Become a long-term partner and grow with us as we expand our sustainable
+               impact.</p>
+            <ul class="phase-tags">
+              <li>Shared stake</li><li>Co-decision making</li><li>New locations</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-in">
+        <div>
+          <h2>There's a place at the table.</h2>
+          <p>Tell us what you bring and what you're looking for. We'll take it from there.</p>
+        </div>
+        <a class="btn btn-lg" href="https://ecostay.host/#contact">Join Our Community</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <span>EcoHO Stay — work, live and grow together.</span>
+    <a href="https://ecostay.host/#contact">ecostay.host</a>
+  </div>
+</footer>
+</body>
+</html>
